@@ -1,0 +1,23 @@
+﻿FAILURE TEST - HORIZONTAL SCALING
+Total request: 300
+Concurrency: 30
+Pengujian dimulai dalam 5 detik...
+Batch 1/10 selesai | Berhasil/Error: 30
+Batch 2/10 selesai | Berhasil/Error: 60
+Batch 3/10 selesai | Berhasil/Error: 90
+Batch 4/10 selesai | Berhasil/Error: 120
+Batch 5/10 selesai | Berhasil/Error: 150
+Batch 6/10 selesai | Berhasil/Error: 180
+Batch 7/10 selesai | Berhasil/Error: 210
+Batch 8/10 selesai | Berhasil/Error: 240
+Batch 9/10 selesai | Berhasil/Error: 270
+Batch 10/10 selesai | Berhasil/Error: 300
+
+Selesai dalam 28.05 detik
+Distribusi hasil:
+  app1: 75 request
+  app2: 75 request
+  app3: 75 request
+  app4: 75 request
+
+Total request tercatat: 300

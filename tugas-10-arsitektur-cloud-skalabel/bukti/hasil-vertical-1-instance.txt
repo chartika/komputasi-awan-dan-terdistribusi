@@ -1,0 +1,5 @@
+﻿Mengirim 300 request dengan concurrency 30 ...
+
+Selesai dalam 0.90 detik
+Distribusi beban per instance:
+  vertical: 300 request

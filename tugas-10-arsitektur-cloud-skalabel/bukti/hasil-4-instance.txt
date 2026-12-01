@@ -1,0 +1,8 @@
+﻿Mengirim 300 request dengan concurrency 30 ...
+
+Selesai dalam 0.88 detik
+Distribusi beban per instance:
+  app1: 75 request
+  app2: 75 request
+  app3: 75 request
+  app4: 75 request
