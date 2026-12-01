@@ -35,7 +35,34 @@ Simulasikan (di laptop, memakai Docker Compose) sebuah arsitektur dengan **Load 
 2. Perbandingan hasil **Horizontal Scaling (3-4 instance kecil)** vs **Vertical Scaling (1 instance besar)** — mana yang lebih tangguh untuk skenario *thundering herd* seperti TicketGo, dan kenapa.
 3. Jelaskan **keterbatasan simulasi ini** dibanding *auto-scaling* cloud sungguhan (mis. AWS Auto Scaling Group): di sini kalian menambah instance **manual**, sedangkan cloud asli menambah/mengurangi instance **otomatis berdasarkan metrik** (CPU, jumlah request) tanpa campur tangan manusia. Jelaskan komponen apa yang dibutuhkan agar proses manual kalian bisa jadi otomatis (mis. metric collector + auto-scaler + health check).
 
+## Jawaban Analisis 
 
+1. Bukti Distribusi Beban (Load Test Horizontal)
+Pengujian dilakukan menggunakan 300 request dengan concurrency sebanyak 30 untuk melihat bagaimana Nginx membagi request ke setiap instance aplikasi.
+**Hasil Horizontal Scaling dengan 3 Instance:**
+![bukti 1](./bukti/hasil%203%20instance.png)
+Waktu pengujian: **1,02 detik**
+**Hasil Horizontal Scaling dengan 4 Instance:**
+![bukti 2](./bukti/hasil%204%20instance.png)
+Waktu pengujian: **0,84 detik**
+Berdasarkan hasil tersebut, Nginx berhasil mendistribusikan seluruh request secara merata. Penambahan dari tiga menjadi empat instance membuat beban setiap instance berkurang dari 100 menjadi 75 request.
+2. Perbandingan Horizontal Scaling dan Vertical Scaling
+Horizontal Scaling membagi request ke beberapa instance, sedangkan Vertical Scaling memproses seluruh request melalui satu instance dengan resource lebih besar.
+Berdasarkan hasil pengujian, Horizontal Scaling dengan empat instance memiliki waktu tercepat, yaitu 0,84 detik. Pendekatan ini lebih sesuai untuk menghadapi thundering herd seperti TicketGo karena beban dibagi ke beberapa server. Selain itu, ketika satu instance mengalami gangguan, instance lain masih berpotensi melayani request. Sebaliknya, Vertical Scaling lebih bergantung pada satu server sehingga memiliki risiko single point of failure.
+3. Keterbatasan Simulasi Dibandingkan Auto-scaling Cloud
+Pada simulasi ini, penambahan instance masih dilakukan secara manual melalui Docker Compose. Kita harus menambahkan service baru, mengubah konfigurasi Nginx, dan menjalankan ulang container.
+Berbeda dengan simulasi ini, AWS Auto Scaling Group dapat menambah atau mengurangi instance secara otomatis berdasarkan penggunaan CPU dan jumlah request.
+Komponen yang dibutuhkan untuk menerapkan proses tersebut adalah:
+- Metric Collector: Mengumpulkan data penggunaan CPU, memori, dan jumlah request.
+- Auto-scaler: Menentukan kapan instance perlu ditambah atau dikurangi berdasarkan metrik.
+- Health Check: Memeriksa apakah instance masih berjalan dengan baik.
+- Load Balancer: Membagi request ke instance yang tersedia dan menghindari instance yang mengalami gangguan.
+**Hasil Failure Test:**
+Pengujian dilakukan dengan menghentikan container app2 saat proses pengiriman 300 request berlangsung.
+![bukti 3](./bukti/hasilfailuretest.png)
+Waktu pengujian: **47,74 detik**.
+Hasil menunjukkan terdapat 30 request yang mengalami error ketika app2 dihentikan. Artinya, sistem belum sepenuhnya mampu menangani kegagalan instance tanpa mengganggu request yang masuk.
+Dengan adanya Metric Collector, Auto-scaler, Health Check, dan Load Balancer, proses penambahan instance dapat berjalan otomatis sesuai kondisi sistem.
 
 ## Struktur Submission
 
