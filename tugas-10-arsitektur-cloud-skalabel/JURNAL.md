@@ -78,6 +78,7 @@ Berdasarkan hasil pengujian, dapat diketahui perbedaan kemampuan vertical scalin
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
 
-| Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah |
+| Tanggal | Tool AI | Prompt yang Diberikan | Ringkasan Saran/Ide AI | Bagaimana Diolah Menjadi Tulisan/Kode Sendiri |
 |---|---|---|---|---|
-| 1 Desember 2026 | ChatGPT | Meminta bantuan memahami konfigurasi dan pengerjaan Tugas 10 tentang simulasi load balancing menggunakan Docker, Nginx, dan Python. | Memberikan penjelasan mengenai fungsi Dockerfile, app.py, konfigurasi upstream Nginx, Docker Compose, serta cara kerja load test dan failure test. | Digunakan sebagai panduan untuk memahami alur pengerjaan, memeriksa konfigurasi, dan membantu menyusun jurnal proses. Saran AI diperiksa kembali dan disesuaikan dengan kode serta hasil praktik kelompok. |
+| 1 Desember 2026 | Claude | Analisis tugas 10 dengan ketentuan penggunaan AI Level 2. Berikan panduan lengkap untuk mengerjakan tugas dan jelaskan alur pengerjaannya. | Memberikan penjelasan mengenai konsep load balancing, alur kerja Docker, Nginx, multi-instance, serta tahapan pengerjaan tugas. | Menggunakan penjelasan tersebut sebagai panduan untuk memahami tugas, kemudian mengerjakan bagian TODO dan menyesuaikan konfigurasi berdasarkan pemahaman sendiri. |
+| 1 Desember 2026 | ChatGPT | Membantu merapikan dan menyusun jurnal proses tugas 10 berdasarkan konfigurasi dan hasil pengerjaan. | Memberikan saran penyusunan jurnal agar penjelasan lebih terstruktur dan mudah dipahami. | Menyesuaikan isi jurnal dengan konfigurasi, proses, dan hasil pengerjaan kelompok. |
