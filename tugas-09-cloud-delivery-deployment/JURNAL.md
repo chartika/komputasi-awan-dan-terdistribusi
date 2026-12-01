@@ -5,10 +5,16 @@
 
 
 ## Diskusi service model per komponen
-Kelompok kami memilih kombinasi IaaS, PaaS, dan SaaS karena setiap komponen mempunyai kebutuhan berbeda. IaaS digunakan untuk database utama dan penyimpanan biometrik karena membutuhkan kontrol infrastruktur yang lebih besar, PaaS digunakan untuk API verifikasi NIK dan integrasi antarinstansi karena mempermudah pengembangan aplikasi, sedangkan SaaS digunakan untuk dashboard administrasi dan monitoring agar administrator dapat menggunakan aplikasi yang sudah disediakan.
+Dalam diskusi, kami juga mempertimbangkan bahwa penggunaan Government Community Cloud secara bersama tidak boleh membuat seluruh instansi memiliki akses bebas terhadap data kependudukan. Setiap instansi harus mendapatkan hak akses sesuai dengan kebutuhan masing-masing. Contohnya, instansi bank cukup mendapatkan akses untuk melakukan verifikasi NIK tanpa harus melihat data biometrik penduduk.
+
+Kami juga membahas bahwa setiap service model memiliki pembagian tanggung jawab yang berbeda. Pada IaaS, pengelolaan database dan sistem operasi masih membutuhkan perhatian dari pihak pemerintah. Pada PaaS, pengelolaan lebih berfokus pada aplikasi dan data yang digunakan. Sedangkan pada SaaS, aplikasi sudah disediakan oleh penyedia layanan sehingga administrator lebih berfokus pada pengaturan pengguna dan hak akses.
+
+Pertimbangan ini menjadi bagian penting dalam pemilihan model cloud agar penggunaan infrastruktur bersama tetap memperhatikan keamanan dan tanggung jawab pengelolaan data
 
 ## Diskusi Risiko dan Mitigasi 
 Kami mengidentifikasi beberapa risiko yang dapat terjadi, yaitu kebocoran data akibat penyalahgunaan hak akses, server overload ketika terjadi lonjakan permintaan, gangguan pusat data, dan penyalahgunaan API untuk mengambil data secara massal. Untuk mengurangi risiko tersebut, kami mengusulkan penggunaan kontrol akses, enkripsi, MFA, autoscaling, load balancing, rate limiting, audit log, backup, dan Disaster Recovery Center.
+
+Selain mengidentifikasi risiko, kami juga mempertimbangkan bahwa setiap risiko membutuhkan penanganan yang berbeda sesuai dengan dampaknya terhadap sistem. Risiko kebocoran data dan penyalahgunaan API menjadi perhatian utama karena berkaitan langsung dengan keamanan informasi penduduk. Sementara itu, risiko server overload dan gangguan pusat data lebih berhubungan dengan ketersediaan layanan. Oleh karena itu, mitigasi tidak hanya berfokus pada keamanan data, tetapi juga pada kesiapan sistem dalam menghadapi gangguan dan lonjakan akses. Pengujian keamanan, pemantauan sistem secara berkala, serta evaluasi backup dan pemulihan data juga diperlukan agar langkah mitigasi dapat berjalan dengan baik.
 
 
 ## Log Penggunaan AI (Level 2)
