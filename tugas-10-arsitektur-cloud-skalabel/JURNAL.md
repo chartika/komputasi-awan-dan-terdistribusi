@@ -17,5 +17,5 @@
 > Wajib diisi sesuai kebijakan Level 2 di [`../RUBRIK-UMUM.md`](../RUBRIK-UMUM.md). Tulis "Tidak memakai AI" pada baris pertama jika memang tidak dipakai. Hanya untuk brainstorming ide/outline — bukan untuk kode/analisis/teks akhir.
 
 | Tanggal | Tool AI | Prompt yang diberikan | Ringkasan saran/ide AI | Bagaimana diolah jadi tulisan/kode sendiri |
-|---|---|---|---|---|
+|1 Desember 2026|Claude|Analisis untuk tugas 10 ini tetapkan level 2 ai , berikan aku panduan unutk mengerjakannya lengkap dan jelaskan flow nya|Memberikan alur, pemahaman lengkap|mengisi todo sesuai apa yang diharapkan dengan pemahaman yang diajarkan|
 | ... | ... | ... | ... | ... |
