@@ -38,6 +38,17 @@ docker run --rm -it foodgo-custom-vm
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
 
+## Jawaban Tugas Kelompok
+1. Skenario ini termasuk IaaS karena pengguna memiliki kendali untuk mengatur server, mulai dari sistem operasi, instalasi tools, hingga menjalankan aplikasi. Pada implementasi ini, Ubuntu 22.04 digunakan sebagai sistem operasi, sedangkan cron dan rsync dipasang untuk menjalankan proses backup otomatis. Pengguna juga bertanggung jawab membuat script dan mengatur jadwal backup. Hal ini berbeda dengan PaaS yang pengelolaan OS dan runtime-nya ditangani oleh penyedia layanan, serta SaaS yang menyediakan aplikasi siap digunakan. Sehingga, implementasi ini menerapkan konsep pengelolaan IaaS, meskipun Docker yang digunakan hanya sebagai simulasi VM lokal.
+2. Docker container dan VM memiliki perbedaan pada cara virtualisasinya. Docker container menggunakan kernel yang sama dengan sistem operasi host sehingga lebih ringan dan proses menjalankannya lebih cepat. Sementara itu, VM menggunakan hypervisor dan memiliki kernel serta sistem operasi sendiri, sehingga membutuhkan resource lebih besar dibandingkan container.
+
+Docker container lebih cocok digunakan untuk menjalankan aplikasi atau proses otomasi yang ringan dan membutuhkan lingkungan terisolasi. Sedangkan VM lebih cocok apabila perusahaan membutuhkan sistem operasi sendiri, kernel khusus, atau isolasi yang lebih kuat.
+
+Simulasi Docker pada tugas ini belum sepenuhnya menggambarkan IaaS yang sebenarnya karena tidak memberikan kontrol terhadap kernel dan virtual hardware. Misalnya, ketika perusahaan membutuhkan kernel Linux yang sudah dimodifikasi atau ingin menjalankan sistem operasi berbeda dari host, Docker saja tidak cukup dan perusahaan membutuhkan VM sungguhan.
+3. Apabila sistem backup otomatis ini diterapkan pada layanan cloud, perusahaan dapat menggunakan AWS EC2 dengan spesifikasi **T3.micro, 2 vCPU, RAM 1 GiB, dan penyimpanan EBS sebesar 10 GB**. Spesifikasi tersebut sudah cukup untuk menjalankan proses backup yang menggunakan cron dan rsync. Dengan asumsi server aktif selama 730 jam per bulan di region Jakarta, biaya EC2 diperkirakan sebesar $9,64 per bulan dan penyimpanan EBS sebesar $0,96 per bulan. Jika menggunakan alamat IPv4 publik, terdapat tambahan biaya sekitar $3,65 per bulan, sehingga total estimasi biaya menjadi **$14,25 per bulan**.
+
+Selama masih memenuhi ketentuan Free Tier atau memiliki kredit AWS, biaya tersebut dapat ditutupi oleh fasilitas gratis yang tersedia. Namun, jika batas gratis atau kredit sudah habis, perusahaan perlu membayar sesuai penggunaan layanan. Estimasi ini belum termasuk pajak dan biaya transfer data keluar, sehingga biaya sebenarnya dapat berubah sesuai kebutuhan dan pemakaian server.
+
 ## Struktur Submission
 
 ```

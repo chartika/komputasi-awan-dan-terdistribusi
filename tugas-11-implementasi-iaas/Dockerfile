@@ -1,3 +1,4 @@
+
 # Simulasi "VM Linux kustom" - pakai base image OS penuh, BUKAN slim/alpine,
 # supaya mendekati pengalaman provisioning VM (banyak tool tersedia).
 FROM ubuntu:22.04
@@ -5,7 +6,7 @@ FROM ubuntu:22.04
 # TODO 1: install tool yang dibutuhkan script otomasi kalian.
 # Contoh (sesuaikan dengan skenario yang dipilih):
 #   RUN apt-get update && apt-get install -y cron rsync curl && rm -rf /var/lib/apt/lists/*
-RUN apt-get update && apt-get install -y __ISI_PACKAGE_YANG_DIBUTUHKAN__ && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y cron rsync && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /opt/provision
 
